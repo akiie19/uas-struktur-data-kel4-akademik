@@ -253,9 +253,12 @@ class AcademicSystem:
 
         # 3. Cek duplikasi pada Array Dinamis
         _, existing = self._cari_krs(nim, kode_mk)
-        if existing is not None and existing.status in ("TERDAFTAR", "LULUS"):
-            return False, f"Mata kuliah {kode_mk} sudah diambil oleh NIM {nim} (status: {existing.status})."
-
+        if existing is not None:
+            if existing.status == "LULUS":
+                return False, f"Mata kuliah {kode_mk} sudah berstatus LULUS untuk NIM {nim}."
+            if existing.status == "TERDAFTAR" and status == "TERDAFTAR":
+                return False, f"Mata kuliah {kode_mk} sudah diambil oleh NIM {nim} (status: {existing.status})."
+                
         # 4. Cek status LULUS seluruh prasyarat pada Directed Graph
         if status == "TERDAFTAR":
             prereqs = self.prasyarat_graph.get_direct_prerequisites(kode_mk)

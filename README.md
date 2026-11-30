@@ -47,7 +47,7 @@ uas-struktur-data-kel4-akademik/
 ## Cara Menjalankan Program
 1. Clone repository ini:
    ```bash
-   git clone [https://github.com/akiie19/uas-struktur-data-kel4-akademik.git]
+  git clone [[https://github.com/akiie19/uas-struktur-data-kel4-akademik.git](https://github.com/akiie19/uas-struktur-data-kel4-akademik.git)]
    cd uas-struktur-data-kel4-akademik
    ```
 2. Jalankan aplikasi utama CLI:

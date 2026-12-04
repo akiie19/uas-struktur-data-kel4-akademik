@@ -97,6 +97,11 @@ class AcademicSystem:
         idx, _ = self.mahasiswa_array.linear_search(lambda m: m.nim, nim)
         if idx == -1:
             return False, f"Mahasiswa dengan NIM {nim} tidak ditemukan."
+        
+        if any(k.nim == nim for k in self.krs_array.to_list()):
+            return False, f"Mahasiswa {nim} masih punya data KRS, tidak bisa dihapus."
+        if any(t.nim == nim for t in self.antrean_registrasi.display()):
+            return False, f"Mahasiswa {nim} masih punya tiket di antrean registrasi, tidak bisa dihapus."
 
         self.mahasiswa_array.delete_at(idx)
         self.mahasiswa_bst.delete(nim)
@@ -162,10 +167,17 @@ class AcademicSystem:
         if idx == -1:
             return False, f"Mata kuliah dengan kode {kode_mk} tidak ditemukan."
 
+        if any(k.kode_mk == kode_mk for k in self.krs_array.to_list()):
+            return False, f"MK {kode_mk} masih dipakai di KRS, tidak bisa dihapus."
+        if self.prasyarat_graph.get_neighbors(kode_mk):
+            lanjutan = ", ".join(self.prasyarat_graph.get_neighbors(kode_mk))
+            return False, f"MK {kode_mk} adalah prasyarat bagi: {lanjutan}. Hapus relasinya dulu."
+
+        self.prasyarat_graph.remove_vertex(kode_mk)
         self.matkul_array.delete_at(idx)
         self.matkul_hash.delete(kode_mk)
-        return True, f"Mata kuliah {kode_mk} berhasil dihapus dari Array Dinamis dan Hash Table."
-
+        return True, f"Mata kuliah {kode_mk} berhasil dihapus dari Array Dinamis, Hash Table, dan Graph."
+    
     def tampilkan_semua_matkul(self):
         return self.matkul_array.to_list()
 
@@ -376,7 +388,9 @@ class AcademicSystem:
             return False, "Mata kuliah tidak boleh menjadi prasyarat dirinya sendiri."
         if self.matkul_hash.search(u) is None or self.matkul_hash.search(v) is None:
             return False, "Pastikan kedua Kode MK sudah terdaftar di data mata kuliah."
-
+        if u in self.prasyarat_graph.dfs(v):
+            return False, f"Ditolak: {u} sudah bergantung pada {v}, relasi ini membentuk siklus."
+                
         self.prasyarat_graph.add_edge(u, v)
         return True, f"Relasi prasyarat {u} -> {v} berhasil ditambahkan."
 

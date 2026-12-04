@@ -104,3 +104,42 @@ class PrerequisiteGraph:
                 if nb_key == target_mk:
                     prereqs.append(u)
         return prereqs
+
+    def remove_edge(self, prasyarat: str, mk_lanjutan: str) -> bool:
+        """Hapus relasi prasyarat -> mk_lanjutan. Return True jika relasi ada."""
+        u = prasyarat.strip().upper()
+        v = mk_lanjutan.strip().upper()
+        key = lambda x: x[0] if self.weighted else x
+
+        neighbors_u = self._adj_table.search(u)
+        if neighbors_u is None:
+            return False
+        idx, _ = neighbors_u.linear_search(key, v)
+        if idx == -1:
+            return False
+        neighbors_u.delete_at(idx)
+
+        if not self.directed:
+            neighbors_v = self._adj_table.search(v)
+            if neighbors_v is not None:
+                idx_v, _ = neighbors_v.linear_search(key, u)
+                if idx_v != -1:
+                    neighbors_v.delete_at(idx_v)
+        return True
+
+    def remove_vertex(self, kode_mk: str) -> bool:
+        """Hapus mata kuliah beserta semua relasi masuk dan keluarnya."""
+        kode_mk = kode_mk.strip().upper()
+        if self._adj_table.search(kode_mk) is None:
+            return False
+
+        for w in self.get_vertices():
+            if w != kode_mk:
+                self.remove_edge(w, kode_mk)
+
+        self._adj_table.delete(kode_mk)
+
+        idx, _ = self._vertices.linear_search(lambda x: x, kode_mk)
+        if idx != -1:
+            self._vertices.delete_at(idx)
+        return True

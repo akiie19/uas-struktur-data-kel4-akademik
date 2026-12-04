@@ -81,17 +81,18 @@ class AcademicSystem:
         if mhs is None:
             return False, f"Mahasiswa dengan NIM {nim} tidak ditemukan."
 
+        if semester_baru is not None and not (1 <= semester_baru <= 14):
+            return False, "Semester harus berada di rentang 1 sampai 14."
+
         if nama_baru and nama_baru.strip():
             mhs.nama = nama_baru.strip()
         if prodi_baru and prodi_baru.strip():
             mhs.prodi = prodi_baru.strip()
         if semester_baru is not None:
-            if semester_baru < 1 or semester_baru > 14:
-                return False, "Semester harus berada di rentang 1 sampai 14."
             mhs.semester = int(semester_baru)
 
         return True, f"Data mahasiswa {nim} berhasil diperbarui."
-
+    
     def hapus_mahasiswa(self, nim: str):
         nim = nim.strip()
         idx, _ = self.mahasiswa_array.linear_search(lambda m: m.nim, nim)
@@ -153,11 +154,12 @@ class AcademicSystem:
         if mk is None:
             return False, f"Mata kuliah dengan kode {kode_mk} tidak ditemukan."
 
+        if sks_baru is not None and not (1 <= sks_baru <= 6):
+            return False, "SKS harus berada di rentang 1 sampai 6."
+
         if nama_baru and nama_baru.strip():
             mk.nama = nama_baru.strip()
         if sks_baru is not None:
-            if sks_baru < 1 or sks_baru > 6:
-                return False, "SKS harus berada di rentang 1 sampai 6."
             mk.sks = int(sks_baru)
         return True, f"Data mata kuliah {kode_mk} berhasil diperbarui."
 
@@ -272,7 +274,7 @@ class AcademicSystem:
                 return False, f"Mata kuliah {kode_mk} sudah diambil oleh NIM {nim} (status: {existing.status})."
                 
         # 4. Cek status LULUS seluruh prasyarat pada Directed Graph
-        if status == "TERDAFTAR":
+        if status in ("TERDAFTAR", "LULUS"):
             prereqs = self.prasyarat_graph.get_direct_prerequisites(kode_mk)
             belum_lulus = []
             for p_mk in prereqs:
@@ -300,7 +302,7 @@ class AcademicSystem:
 
         # 6. Simpan snapshot aksi ke Stack untuk undo
         if catat_undo:
-            self.undo_stack.push(AksiKRS("TAMBAH", krs_obj, status_sebelumnya))
+            self.undo_stack.push(AksiKRS("TAMBAH", krs_obj, status_sebelumnya, status))
 
         return True, f"KRS berhasil: {krs_obj.id_krs} | {nim} mengambil {kode_mk} ({mk.nama}) [{status}]."
 
@@ -317,7 +319,7 @@ class AcademicSystem:
         self.riwayat_krs.insert_last(
             RiwayatKRS(existing.id_krs, nim, kode_mk, "BATAL", "KRS dibatalkan oleh pengguna")
         )
-        self.undo_stack.push(AksiKRS("BATAL", existing, status_sebelumnya))
+        self.undo_stack.push(AksiKRS("BATAL", existing, status_sebelumnya, "DIBATALKAN"))
         return True, f"KRS {existing.id_krs} ({kode_mk}) untuk NIM {nim} berhasil dibatalkan."
 
     def lihat_krs_mahasiswa(self, nim: str):
@@ -338,6 +340,12 @@ class AcademicSystem:
         aksi = self.undo_stack.pop()
         krs_obj = aksi.krs_obj
         idx, _ = self._cari_krs(krs_obj.nim, krs_obj.kode_mk)
+
+        if aksi.status_sesudah and krs_obj.status != aksi.status_sesudah:
+            return False, (
+                f"Undo dibatalkan: status KRS {krs_obj.kode_mk} untuk {krs_obj.nim} "
+                f"sudah berubah menjadi {krs_obj.status}."
+            )
 
         if aksi.tipe_aksi == "TAMBAH":
             if aksi.status_sebelumnya == "" and idx != -1:

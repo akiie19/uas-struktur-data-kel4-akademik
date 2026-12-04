@@ -64,10 +64,11 @@ class RiwayatKRS:
 
 
 class AksiKRS:
-    def __init__(self, tipe_aksi: str, krs_obj: KRS, status_sebelumnya: str = ""):
-        self.tipe_aksi = tipe_aksi  # TAMBAH | BATAL
+    def __init__(self, tipe_aksi: str, krs_obj: KRS, status_sebelumnya: str = "", status_sesudah: str = ""):
+        self.tipe_aksi = tipe_aksi
         self.krs_obj = krs_obj
         self.status_sebelumnya = status_sebelumnya
+        self.status_sesudah = status_sesudah
 
     def __str__(self) -> str:
         return f"Aksi<{self.tipe_aksi}> -> {self.krs_obj.id_krs} (NIM: {self.krs_obj.nim}, MK: {self.krs_obj.kode_mk})"

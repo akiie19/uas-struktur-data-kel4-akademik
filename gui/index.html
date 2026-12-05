@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Akademik — Kelompok 4</title>
+  <meta name="description" content="GUI Sistem Manajemen Akademik dan Registrasi Mahasiswa berbasis tujuh struktur data buatan sendiri (UAS Struktur Data, Kelompok 4).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="blob b4"></span>
+    <span class="grain"></span>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar glass">
+      <a class="brand" href="#/beranda" id="brand-link">
+        <span class="brand-mark">K4</span>
+        <span class="brand-text">
+          <span class="brand-title">Sistem Akademik</span>
+          <span class="brand-sub">UAS Struktur Data</span>
+        </span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Menu utama">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+      <div class="sidebar-foot" id="sidebar-foot"></div>
+    </aside>
+
+    <main class="main" id="view" aria-live="polite"></main>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="modal-root" id="modal-root"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

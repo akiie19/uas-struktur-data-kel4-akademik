@@ -55,7 +55,7 @@ class PrerequisiteGraph:
         if self._adj_table.search(start_mk) is None:
             return []
 
-        visited = HashTable(initial_capacity=31)
+        visited = HashTable(initial_capacity=37)
         order = []
         q = Queue()
 
@@ -77,7 +77,7 @@ class PrerequisiteGraph:
         if self._adj_table.search(start_mk) is None:
             return []
 
-        visited = HashTable(initial_capacity=31)
+        visited = HashTable(initial_capacity=37)
         order = []
         st = Stack()
         st.push(start_mk)

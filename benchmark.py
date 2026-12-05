@@ -24,6 +24,7 @@ def print_device_specs():
 def run_benchmark(scales=(100, 1000, 10000), search_count=100):
     insert_results = {name: [] for name in ("Array Dinamis", "Linked List", "BST", "Hash Table")}
     search_results = {name: [] for name in ("Array Dinamis", "Linked List", "BST", "Hash Table")}
+    delete_results = {name: [] for name in ("Array Dinamis", "Linked List", "BST", "Hash Table")}
 
     for n in scales:
         random.seed(2026)
@@ -45,6 +46,13 @@ def run_benchmark(scales=(100, 1000, 10000), search_count=100):
         for tk in target_keys:
             da.linear_search(lambda x: x, tk)
         search_results["Array Dinamis"].append(time.perf_counter() - t0)
+        
+        t0 = time.perf_counter()
+        for tk in target_keys:
+            idx, _ = da.linear_search(lambda x: x, tk)
+            if idx != -1:
+                da.delete_at(idx)
+        delete_results["Array Dinamis"].append(time.perf_counter() - t0)
 
         # 2. Linked List
         ll = LinkedList()
@@ -58,6 +66,11 @@ def run_benchmark(scales=(100, 1000, 10000), search_count=100):
             ll.search(lambda x: x == tk)
         search_results["Linked List"].append(time.perf_counter() - t0)
 
+        t0 = time.perf_counter()
+        for tk in target_keys:
+            ll.delete(lambda x: x == tk)
+        delete_results["Linked List"].append(time.perf_counter() - t0)
+
         # 3. Binary Search Tree
         bst = BinarySearchTree()
         t0 = time.perf_counter()
@@ -69,6 +82,11 @@ def run_benchmark(scales=(100, 1000, 10000), search_count=100):
         for tk in target_keys:
             bst.search(tk)
         search_results["BST"].append(time.perf_counter() - t0)
+
+        t0 = time.perf_counter()
+        for tk in target_keys:
+            bst.delete(tk)
+        delete_results["BST"].append(time.perf_counter() - t0)
 
         # 4. Hash Table
         ht = HashTable(initial_capacity=11)
@@ -82,14 +100,23 @@ def run_benchmark(scales=(100, 1000, 10000), search_count=100):
             ht.search(tk)
         search_results["Hash Table"].append(time.perf_counter() - t0)
 
+        t0 = time.perf_counter()
+        for tk in target_keys:
+            ht.delete(tk)
+        delete_results["Hash Table"].append(time.perf_counter() - t0)
+
         gc.enable()
 
-    return insert_results, search_results
+    return insert_results, search_results, delete_results
 
 
-def print_table(scales, insert_results, search_results):
+def print_table(scales, insert_results, search_results, delete_results):
     print("\nHASIL PENGUKURAN WAKTU EKSEKUSI (DETIK) — TABEL 5.3")
     header = f"{'Operasi':<25} | {'Struktur Data':<14} | {'100 data':>10} | {'1.000 data':>10} | {'10.000 data':>11}"
+    print("-" * len(header))
+    for name in ("Array Dinamis", "Linked List", "BST", "Hash Table"):
+        vals = delete_results[name]
+    print(f"{'Delete (100 kunci acak)':<25} | {name:<14} | {vals[0]:>10.6f} | {vals[1]:>10.6f} | {vals[2]:>11.6f}")
     print("-" * len(header))
     print(header)
     print("-" * len(header))
@@ -139,8 +166,8 @@ def save_chart(scales, insert_results, search_results, filename="benchmark_chart
 def main():
     scales = (100, 1000, 10000)
     print_device_specs()
-    insert_results, search_results = run_benchmark(scales=scales, search_count=100)
-    print_table(scales, insert_results, search_results)
+    insert_results, search_results, delete_results = run_benchmark(scales=scales, search_count=100)
+    print_table(scales, insert_results, search_results, delete_results)
     save_chart(scales, insert_results, search_results)
 
 

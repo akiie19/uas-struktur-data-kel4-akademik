@@ -52,6 +52,7 @@
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
 }
 
 *,
@@ -142,9 +143,11 @@ svg { display: block; }
   position: relative; z-index: 1;
   display: flex; align-items: center; gap: 12px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border: 0; border-radius: 12px;
+  background: transparent;
   color: hsl(215 20% 72%);
   font-weight: 500; font-size: 13.5px;
+  text-align: left; cursor: pointer;
   transition: color 0.25s, background 0.25s;
 }
 .nav-item svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }

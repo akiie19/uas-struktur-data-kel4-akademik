@@ -402,6 +402,13 @@ class AcademicSystem:
         self.prasyarat_graph.add_edge(u, v)
         return True, f"Relasi prasyarat {u} -> {v} berhasil ditambahkan."
 
+    def hapus_prasyarat(self, mk_prasyarat: str, mk_lanjutan: str):
+        u = mk_prasyarat.strip().upper()
+        v = mk_lanjutan.strip().upper()
+        if self.prasyarat_graph.remove_edge(u, v):
+            return True, f"Relasi prasyarat {u} -> {v} berhasil dihapus."
+        return False, f"Relasi prasyarat {u} -> {v} tidak ditemukan."
+
     def lihat_adjacency_list(self):
         return [(v, self.prasyarat_graph.get_neighbors(v)) for v in self.prasyarat_graph.get_vertices()]
 

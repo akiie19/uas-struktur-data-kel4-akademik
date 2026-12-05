@@ -31,7 +31,12 @@ uas-struktur-data-kel4-akademik/
 ├── models.py
 ├── academic_system.py
 ├── main.py
+├── gui_server.py
 ├── benchmark.py
+├── gui/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
 └── structures/
     ├── __init__.py
     ├── linear.py
@@ -42,7 +47,7 @@ uas-struktur-data-kel4-akademik/
 
 ## Kebutuhan Sistem
 - Python 3.10 atau versi lebih baru
-- Tidak membutuhkan *library* eksternal untuk menjalankan aplikasi utama (opsional: `matplotlib` hanya jika ingin memplot grafik hasil *benchmark*)
+- Tidak membutuhkan *library* eksternal baik untuk mode CLI maupun GUI (opsional: `matplotlib` hanya jika ingin memplot PNG hasil *benchmark* lewat `benchmark.py`)
 
 ## Cara Menjalankan Program
 1. Clone repository ini:
@@ -50,11 +55,16 @@ uas-struktur-data-kel4-akademik/
    git clone https://github.com/akiie19/uas-struktur-data-kel4-akademik.git
    cd uas-struktur-data-kel4-akademik
    ```
-2. Jalankan aplikasi utama CLI:
+2. Jalankan aplikasi dalam mode **GUI (Liquid Glass Web UI)**:
+   ```bash
+   python gui_server.py
+   ```
+   *(Tambahkan `--seed` jika ingin data simulasi langsung dimuat saat server mulai, atau `--port 9000` untuk mengganti port.)*
+3. Atau jalankan aplikasi utama dalam mode **CLI**:
    ```bash
    python main.py
    ```
-3. (Opsional) Jalankan pengujian performa skala 100, 1.000, dan 10.000 *record*:
+4. (Opsional) Jalankan pengujian performa skala 100, 1.000, dan 10.000 *record* lewat terminal:
    ```bash
    python benchmark.py
    ```

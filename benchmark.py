@@ -114,10 +114,6 @@ def print_table(scales, insert_results, search_results, delete_results):
     print("\nHASIL PENGUKURAN WAKTU EKSEKUSI (DETIK) — TABEL 5.3")
     header = f"{'Operasi':<25} | {'Struktur Data':<14} | {'100 data':>10} | {'1.000 data':>10} | {'10.000 data':>11}"
     print("-" * len(header))
-    for name in ("Array Dinamis", "Linked List", "BST", "Hash Table"):
-        vals = delete_results[name]
-    print(f"{'Delete (100 kunci acak)':<25} | {name:<14} | {vals[0]:>10.6f} | {vals[1]:>10.6f} | {vals[2]:>11.6f}")
-    print("-" * len(header))
     print(header)
     print("-" * len(header))
 
@@ -129,6 +125,11 @@ def print_table(scales, insert_results, search_results, delete_results):
     for name in ("Array Dinamis", "Linked List", "BST", "Hash Table"):
         vals = search_results[name]
         print(f"{'Search (100 kunci acak)':<25} | {name:<14} | {vals[0]:>10.6f} | {vals[1]:>10.6f} | {vals[2]:>11.6f}")
+    print("-" * len(header))
+
+    for name in ("Array Dinamis", "Linked List", "BST", "Hash Table"):
+        vals = delete_results[name]
+        print(f"{'Delete (100 kunci acak)':<25} | {name:<14} | {vals[0]:>10.6f} | {vals[1]:>10.6f} | {vals[2]:>11.6f}")
     print("-" * len(header))
 
 

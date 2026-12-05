@@ -1,5 +1,5 @@
 """
-GUI berbasis web (gaya Liquid Glass) untuk Sistem Manajemen Akademik — Kelompok 4.
+GUI berbasis web (Modern Academic Elegance) untuk Sistem Manajemen Akademik — Kelompok 4.
 
 Backend memakai modul bawaan Python (http.server, json) sehingga TIDAK membutuhkan
 library eksternal. Seluruh operasi data tetap dijalankan oleh AcademicSystem beserta

@@ -55,7 +55,7 @@ uas-struktur-data-kel4-akademik/
    git clone https://github.com/akiie19/uas-struktur-data-kel4-akademik.git
    cd uas-struktur-data-kel4-akademik
    ```
-2. Jalankan aplikasi dalam mode **GUI (Liquid Glass Web UI)**:
+2. Jalankan aplikasi dalam mode **GUI (Modern Academic Elegance Web UI)**:
    ```bash
    python gui_server.py
    ```

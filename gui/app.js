@@ -1,5 +1,5 @@
 /* =========================================================================
-   Aplikasi Frontend SPA (Liquid Glass) — Sistem Akademik Kelompok 4
+   Aplikasi Frontend SPA (Modern Academic Elegance) — Sistem Akademik Kelompok 4
    Seluruh pemrosesan struktur data dijalankan oleh Python (gui_server.py).
    ========================================================================= */
 (() => {
@@ -215,6 +215,34 @@
     }
   }
 
+  // Label modul di atas judul halaman dan breadcrumb di topbar
+  const MODULE_LABELS = {
+    beranda: "Ringkasan",
+    mahasiswa: "DynamicArray · Binary Search Tree",
+    matkul: "Hash Table",
+    dosen: "DynamicArray",
+    krs: "Validasi & Transaksi",
+    riwayat: "Linked List · Stack",
+    antrean: "Queue",
+    prasyarat: "Directed Graph",
+    benchmark: "Pengujian",
+  };
+
+  function updateCrumb() {
+    const crumb = document.getElementById("crumb");
+    if (!crumb) return;
+    const item = NAV_ITEMS.find((x) => x.id === state.route);
+    crumb.innerHTML = `<span>Sistem Akademik</span><i>/</i><b>${esc(item ? item.label : "")}</b>`;
+  }
+
+  function decoratePage(main) {
+    const h1 = main.querySelector(".page-head h1");
+    if (!h1 || h1.previousElementSibling?.classList.contains("eyebrow")) return;
+    const idx = NAV_ITEMS.findIndex((x) => x.id === state.route);
+    const no = idx > 0 ? `<em>Modul ${String(idx).padStart(2, "0")}</em> · ` : "";
+    h1.insertAdjacentHTML("beforebegin", `<div class="eyebrow">${no}${esc(MODULE_LABELS[state.route] || "")}</div>`);
+  }
+
   function clearGraphTimers() {
     state.graphAnimTimers.forEach((t) => clearTimeout(t));
     state.graphAnimTimers = [];
@@ -231,6 +259,8 @@
     updateNavIndicator();
 
     const main = document.getElementById("view");
+    main.dataset.page = state.route;
+    updateCrumb();
     if (animate) {
       main.classList.remove("enter");
       main.innerHTML = `<div class="loading"><div class="spin"></div></div>`;
@@ -250,6 +280,7 @@
         benchmark: renderBenchmark,
       };
       await renderers[state.route](main);
+      decoratePage(main);
       if (animate) {
         void main.offsetWidth;
         main.classList.add("enter");
@@ -335,51 +366,64 @@
     ];
 
     main.innerHTML = `
-      <header class="page-head">
-        <div>
-          <h1>Sistem Manajemen Akademik</h1>
-          <p class="lead">Antarmuka interaktif untuk mengelola registrasi mahasiswa, mata kuliah, KRS, antrean layanan, serta visualisasi langsung ketujuh struktur data mandiri.</p>
-          <div class="ds-row">
-            <span class="ds-chip">DynamicArray</span>
-            <span class="ds-chip">LinkedList</span>
-            <span class="ds-chip">Stack LIFO</span>
-            <span class="ds-chip">Queue FIFO</span>
-            <span class="ds-chip">BinarySearchTree</span>
-            <span class="ds-chip">HashTable</span>
-            <span class="ds-chip">DirectedGraph</span>
-          </div>
+      <section class="hero">
+        <div class="panel glass hero-main">
+          <header class="page-head">
+            <div>
+              <h1>Sistem Manajemen Akademik</h1>
+              <p class="lead">Kelola registrasi mahasiswa, mata kuliah, KRS, dan antrean layanan. Setiap operasi menampilkan struktur data buatan sendiri yang bekerja di belakangnya.</p>
+              <div class="ds-row">
+                <span class="ds-chip">DynamicArray</span>
+                <span class="ds-chip">LinkedList</span>
+                <span class="ds-chip">Stack LIFO</span>
+                <span class="ds-chip">Queue FIFO</span>
+                <span class="ds-chip">BinarySearchTree</span>
+                <span class="ds-chip">HashTable</span>
+                <span class="ds-chip">DirectedGraph</span>
+              </div>
+            </div>
+          </header>
+          ${
+            ov.seeded
+              ? `<div class="hero-actions">
+                  <a class="btn primary" href="#/krs">${ICONS.clipboard}<span>Uji Validasi KRS</span></a>
+                  <a class="btn" href="#/prasyarat">${ICONS.graph}<span>Jelajahi Graph</span></a>
+                  <button type="button" class="btn danger" id="hero-reset">${ICONS.refresh}<span>Reset Data</span></button>
+                </div>`
+              : ""
+          }
         </div>
-      </header>
 
-      <section class="panel glass callout">
-        ${
-          !ov.seeded
-            ? `
+        <aside class="panel glass hero-status">
+          ${
+            !ov.seeded
+              ? `
               <div>
-                <h2>Mulai Cepat dengan Data Simulasi</h2>
-                <p>Muat 100 mahasiswa acak (mencegah skewed BST), 18 mata kuliah (memicu resize prima 11 → 23 → 47), 5 dosen, 11 relasi prasyarat, dan 3 KRS awal.</p>
+                <div class="hs-state"><span class="dot"></span>Belum ada data</div>
+                <h2>Mulai dengan data simulasi</h2>
+                <p>Memuat 100 mahasiswa acak, 18 mata kuliah (resize prima 11 → 23 → 47), 5 dosen, 11 relasi prasyarat, dan 3 KRS awal.</p>
               </div>
-              <button type="button" class="btn primary" id="hero-seed">${ICONS.spark}<span>Muat 100+ Data Simulasi</span></button>
-            `
-            : `
+              <button type="button" class="btn primary" id="hero-seed">${ICONS.spark}<span>Muat Data Simulasi</span></button>`
+              : `
               <div>
-                <h2>Data Simulasi Siap Digunakan</h2>
-                <p>Seluruh struktur data telah terisi. Pilih kartu struktur data di bawah untuk menguji pencarian, validasi prasyarat KRS, undo, hingga traversal graph.</p>
+                <div class="hs-state"><span class="dot on"></span>Data simulasi aktif</div>
+                <h2>Semua struktur data terisi</h2>
+                <p>Pilih salah satu modul di bawah untuk menguji pencarian, validasi prasyarat, undo, dan traversal graph.</p>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <a class="btn primary" href="#/krs">${ICONS.clipboard}<span>Uji Validasi KRS</span></a>
-                <a class="btn" href="#/prasyarat">${ICONS.graph}<span>Jelajahi Graph</span></a>
-                <button type="button" class="btn danger" id="hero-reset">${ICONS.refresh}<span>Reset Data</span></button>
-              </div>
-            `
-        }
+              <div class="hs-nums">
+                <div><b>${esc(ov.mahasiswa)}</b><span>Mahasiswa</span></div>
+                <div><b>${esc(ov.matkul)}</b><span>Mata kuliah</span></div>
+                <div><b>${esc(ov.krs)}</b><span>Transaksi KRS</span></div>
+              </div>`
+          }
+        </aside>
       </section>
 
       <section class="ds-grid">
         ${cards
           .map(
-            (c) => `
-          <a href="${c.href}" class="ds-card glass">
+            (c, i) => `
+          <a href="${c.href}" class="ds-card glass${i === 0 ? " feature" : ""}">
             <span class="ds-name">${esc(c.ds)}</span>
             <div class="ds-value"><span>${esc(c.val)}</span><small>${esc(c.unit)}</small></div>
             <div class="ds-role">${esc(c.role)}</div>
@@ -631,7 +675,7 @@
             </div>
             <p class="hint">Masukkan NIM atau klik simpul pada diagram BST untuk menyorot jalur perbandingan dari root.</p>
             <form class="inline-form" id="form-mhs-cari">
-              <input class="input mono" id="mhs-cari-nim" placeholder="Cari NIM (mis. 12550110001)" value="${esc(sr?.query || "")}" required>
+              <input class="input mono" id="mhs-cari-nim" placeholder="NIM (mis. 12550110001)" value="${esc(sr?.query || "")}" required>
               <button type="submit" class="btn primary" id="btn-mhs-cari">${ICONS.search}<span>Cari</span></button>
             </form>
             ${
@@ -1261,7 +1305,7 @@
                         <tr class="${sr?.found && sr.item.id_dosen === d.id_dosen ? "hl" : ""}">
                           <td class="mono muted">[${idx}]</td>
                           <td class="mono"><strong>${esc(d.id_dosen)}</strong></td>
-                          <td>${esc(d.nama)}</td>
+                          <td class="wrap">${esc(d.nama)}</td>
                           <td class="wrap">${esc(d.bidang_keahlian)}</td>
                           <td class="num">
                             <div class="row-actions">
@@ -2030,7 +2074,7 @@
               <button type="button" data-m="bfs" class="${state.graphMode === "bfs" ? "on" : ""}">BFS (Queue)</button>
               <button type="button" data-m="dfs" class="${state.graphMode === "dfs" ? "on" : ""}">DFS (Stack)</button>
             </div>
-            <select class="select mono" id="graph-start-sel" aria-label="Simpul awal">
+            <select class="select" id="graph-start-sel" aria-label="Simpul awal">
               ${
                 vertices.length
                   ? vertices
@@ -2083,22 +2127,20 @@
             <span class="hint">Otomatis menolak siklus (cycle)</span>
           </div>
           <form class="form" id="form-edge" style="margin-bottom:16px">
-            <div class="row2">
-              <label class="field">
-                <span>MK Prasyarat (u)</span>
-                <select class="select mono" id="edge-u" required>
-                  ${vertices.map((v) => `<option value="${esc(v.kode)}">${esc(v.kode)} — ${esc(v.nama)}</option>`).join("")}
-                </select>
-              </label>
-              <label class="field">
-                <span>MK Lanjutan (v)</span>
-                <select class="select mono" id="edge-v" required>
-                  ${vertices
-                    .map((v, idx) => `<option value="${esc(v.kode)}" ${idx === 1 ? "selected" : ""}>${esc(v.kode)} — ${esc(v.nama)}</option>`)
-                    .join("")}
-                </select>
-              </label>
-            </div>
+            <label class="field">
+              <span>MK Prasyarat (u)</span>
+              <select class="select" id="edge-u" required>
+                ${vertices.map((v) => `<option value="${esc(v.kode)}">${esc(v.kode)} — ${esc(v.nama)}</option>`).join("")}
+              </select>
+            </label>
+            <label class="field">
+              <span>MK Lanjutan (v)</span>
+              <select class="select" id="edge-v" required>
+                ${vertices
+                  .map((v, idx) => `<option value="${esc(v.kode)}" ${idx === 1 ? "selected" : ""}>${esc(v.kode)} — ${esc(v.nama)}</option>`)
+                  .join("")}
+              </select>
+            </label>
             <button type="submit" class="btn primary block" ${vertices.length < 2 ? "disabled" : ""}>${ICONS.plus}<span>Tambah Busur Prasyarat (u → v)</span></button>
           </form>
 

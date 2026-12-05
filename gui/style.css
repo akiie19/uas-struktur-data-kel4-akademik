@@ -252,15 +252,16 @@ p.hint { margin: -8px 0 16px; }
   [data-page="matkul"] .grid-side > .col:nth-child(2) > :nth-child(2) { grid-column: 1 / -1; }
 
   /* Dosen: form + cari di kiri (4 kol), tabel di kanan (8 kol) */
-  [data-page="dosen"] .grid-side > .col { grid-column: 1 / 5; }
-  [data-page="dosen"] .grid-side > .panel { grid-column: 5 / -1; }
+  [data-page="dosen"] .grid-side > :nth-child(1) { grid-column: 1 / 5; }
+  [data-page="dosen"] .grid-side > :nth-child(2) { grid-column: 5 / -1; }
 
   /* KRS: form + alur validasi di kiri (5 kol), daftar KRS di kanan (7 kol) */
-  [data-page="krs"] .grid-side > .col { grid-column: 1 / 6; }
-  [data-page="krs"] .grid-side > .panel { grid-column: 6 / -1; }
+  [data-page="krs"] .grid-side > :nth-child(1) { grid-column: 1 / 6; }
+  [data-page="krs"] .grid-side > :nth-child(2) { grid-column: 6 / -1; }
 
   /* Riwayat: Stack Undo (5 kol) + Rantai LinkedList (7 kol), lalu tabel penuh (12 kol) */
-  [data-page="riwayat"] .grid-side > .panel:first-child { grid-column: 1 / 6; }
+  [data-page="riwayat"] .grid-side > :first-child { grid-column: 1 / 6; }
+  [data-page="riwayat"] .grid-side > .panel:nth-child(2) { grid-column: 6 / -1; }
   [data-page="riwayat"] .grid-side > .col { display: contents; }
   [data-page="riwayat"] .grid-side > .col > :nth-child(1) { grid-column: 6 / -1; }
   [data-page="riwayat"] .grid-side > .col > :nth-child(2) { grid-column: 1 / -1; }

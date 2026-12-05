@@ -3,6 +3,7 @@ Implementasi struktur data non-linear (from scratch) — Bagian M. Aldho Saputra
 - BinarySearchTree (insert, search, delete, preorder, inorder, postorder, display_tree)
 - HashTable (hash_function, insert, search, delete, load_factor, resize)
 """
+import ctypes
 
 class BSTNode:
     def __init__(self, key: str, data):
@@ -134,24 +135,30 @@ class BinarySearchTree:
         self._build_tree_str(self.root, "", True, 0, max_depth, lines)
         return "\n".join(lines) if lines else "(BST kosong)"
 
-    def _build_tree_str(self, node, prefix, is_tail, depth, max_depth, lines):
+    def _build_tree_str(self, node, prefix, is_tail, depth, max_depth, lines, side=""):
         if node is None:
             return
-        if depth > max_depth:
-            lines.append(prefix + ("└── " if is_tail else "├── ") + "... (cabang lebih dalam)")
-            return
         connector = "└── " if is_tail else "├── "
+        tag = f"[{side}] " if side else ""
+        if depth > max_depth:
+            lines.append(prefix + connector + tag + "... (cabang lebih dalam)")
+            return
         label = f"{node.key} ({node.data.nama})" if hasattr(node.data, "nama") else str(node.key)
-        lines.append((prefix + connector + label) if depth > 0 else f"[ROOT] {label}")
+        if depth == 0:
+            lines.append(f"[ROOT] {label}")
+            child_prefix = ""
+        else:
+            lines.append(prefix + connector + tag + label)
+            child_prefix = prefix + ("    " if is_tail else "│   ")
         children = []
         if node.left:
             children.append(("L", node.left))
         if node.right:
             children.append(("R", node.right))
-        for i, (side, child) in enumerate(children):
-            child_prefix = prefix + ("    " if is_tail else "│   ") if depth > 0 else ""
-            is_last = i == len(children) - 1
-            self._build_tree_str(child, child_prefix + f"[{side}]", is_last, depth + 1, max_depth, lines)
+        for i, (s, child) in enumerate(children):
+            self._build_tree_str(child, child_prefix, i == len(children) - 1,
+                                 depth + 1, max_depth, lines, s)
+
 
 
 class HashNode:
@@ -163,12 +170,18 @@ class HashNode:
 
 class HashTable:
     """Hash Table murni dengan Polynomial Rolling Hash, Separate Chaining, dan Resizing."""
-
+    @staticmethod
+    def _make_buckets(capacity: int):
+        arr = (capacity * ctypes.py_object)()
+        for i in range(capacity):
+            arr[i] = None
+        return arr
+    
     def __init__(self, initial_capacity: int = 11, max_load_factor: float = 0.75):
         self.capacity = initial_capacity
         self.max_load_factor = max_load_factor
         self.size = 0
-        self.buckets = [None] * self.capacity
+        self.buckets = self._make_buckets(self.capacity)
         self.resize_logs = []
 
     @staticmethod
@@ -206,7 +219,7 @@ class HashTable:
 
         new_capacity = self._next_prime(self.capacity * 2)
         self.capacity = new_capacity
-        self.buckets = [None] * new_capacity
+        self.buckets = self._make_buckets(new_capacity)
         self.size = 0
 
         for head in old_buckets:

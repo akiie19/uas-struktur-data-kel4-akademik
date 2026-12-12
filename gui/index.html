@@ -1,45 +1,139 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-palette="sand" data-mode="light" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sistem Akademik — Kelompok 4</title>
-  <meta name="description" content="GUI Sistem Manajemen Akademik dan Registrasi Mahasiswa berbasis tujuh struktur data buatan sendiri (UAS Struktur Data, Kelompok 4).">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#F4F0E8" id="meta-theme-color">
+  <title>AKADEMIK // K4 — Observatorium 7 Struktur Data</title>
+  <meta name="description" content="Workbench Manajemen Akademik & Observatorium Interaktif 7 Struktur Data Murni (UAS Struktur Data PIF251315 — Kelompok 4 UIN Suska Riau).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151514'/%3E%3Crect x='4' y='4' width='10' height='10' rx='2' fill='%23D9481E'/%3E%3Cpath d='M18 9h10M18 16h10M7 23h21' stroke='%23F4F0E8' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/diagrams/diagram.css">
+  <link rel="stylesheet" href="assets/components/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"></div>
+  <a class="skip-link" href="#view">Langsung ke area kerja utama</a>
+  <div class="paper-grain" aria-hidden="true"></div>
 
-  <div class="app">
-    <aside class="sidebar glass">
+  <!-- Top Instrument Masthead -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <button type="button" class="icon-trigger mobile-nav-btn" id="btn-mobile-nav" aria-label="Buka indeks modul" aria-expanded="false" aria-controls="spine">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
       <a class="brand" href="#/beranda" id="brand-link">
-        <span class="brand-mark">K4</span>
-        <span class="brand-text">
-          <span class="brand-title">Sistem Akademik</span>
-          <span class="brand-sub">UAS Struktur Data</span>
+        <span class="brand-emblem" aria-hidden="true">
+          <span class="be-cell accent"></span>
+          <span class="be-cell"></span>
+          <span class="be-cell"></span>
+          <span class="be-cell ink"></span>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">AKADEMIK <span class="slash">//</span> K4</span>
+          <span class="brand-tag">PIF251315 · UIN SUSKA RIAU</span>
         </span>
       </a>
+      <div class="crumb" id="crumb" aria-label="Lokasi halaman"></div>
+    </div>
+
+    <div class="masthead-right">
+      <button type="button" class="cmdk-btn" id="btn-cmdk" title="Pencarian cepat lintas struktur data (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+        <span class="cmdk-label">Cari NIM, Kode MK, modul…</span>
+        <kbd class="kbd-pill">Ctrl K</kbd>
+      </button>
+
+      <button type="button" class="oplog-btn" id="btn-oplog" aria-expanded="false" aria-controls="oplog-drawer" title="Buka log telemetri operasi struktur data">
+        <span class="pulse-dot" id="kernel-dot"></span>
+        <span class="oplog-text">Jejak Kernel</span>
+        <span class="oplog-badge mono" id="oplog-count">0</span>
+      </button>
+
+      <div class="palette-bar" id="palette-swatches" role="group" aria-label="Pilih tema kertas & instrumen">
+        <button type="button" class="swatch" data-set-palette="sand" aria-pressed="true" title="Archival Sand & Vermilion">
+          <span style="--sw-a:#F4F0E8;--sw-b:#D9481E"></span>
+        </button>
+        <button type="button" class="swatch" data-set-palette="graphite" aria-pressed="false" title="Graphite Lab & Safety Orange">
+          <span style="--sw-a:#131518;--sw-b:#FF5420"></span>
+        </button>
+        <button type="button" class="swatch" data-set-palette="sage" aria-pressed="false" title="Mineral Sage & Emerald">
+          <span style="--sw-a:#EAEFE8;--sw-b:#196B52"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Architectural Split Frame -->
+  <div class="shell">
+    <div class="spine-backdrop" id="spine-backdrop" aria-hidden="true"></div>
+    <aside class="spine" id="spine" aria-label="Navigasi modul struktur data">
+      <div class="spine-head">
+        <span class="mono-label">INDEKS MODUL // 00–08</span>
+        <span class="mono-label muted">7 DS</span>
+      </div>
       <nav class="nav" id="nav" aria-label="Menu utama">
-        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <span class="nav-rail-bar" id="nav-indicator" aria-hidden="true"></span>
       </nav>
-      <div class="sidebar-foot" id="sidebar-foot"></div>
+      <div class="spine-foot" id="sidebar-foot"></div>
     </aside>
 
-    <div class="workspace">
-      <div class="topbar">
-        <div class="crumb" id="crumb"></div>
-        <div class="meta">PIF251315 · UIN Suska Riau</div>
+    <div class="stage">
+      <main class="main" id="view" tabindex="-1" aria-live="polite"></main>
+      <footer class="colophon">
+        <div class="colophon-left">
+          <span class="mono-tag">UAS STRUKTUR DATA · KELOMPOK 4</span>
+          <span>7 Struktur Data Mandiri (Tanpa Library Eksternal) · Python Standard HTTP + ES Modules</span>
+        </div>
+        <div class="colophon-right mono">
+          <span>12550112081 · 12550112178 · 12550112224</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Live Kernel Operation Telemetry Drawer -->
+  <aside class="oplog-drawer" id="oplog-drawer" aria-hidden="true" aria-label="Log telemetri struktur data">
+    <div class="oplog-head">
+      <div>
+        <div class="mono-label">KERNEL TELEMETRY // LIVE</div>
+        <h2>Jejak Eksekusi Struktur Data</h2>
       </div>
-      <main class="main" id="view" aria-live="polite"></main>
+      <div class="oplog-actions">
+        <button type="button" class="btn sm ghost" id="btn-oplog-clear">Bersihkan</button>
+        <button type="button" class="icon-btn" id="btn-oplog-close" aria-label="Tutup panel jejak">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="oplog-list" id="oplog-list"></div>
+  </aside>
+
+  <!-- Command Spotlight (Ctrl+K) -->
+  <div class="cmdk-root" id="cmdk-root" aria-hidden="true">
+    <div class="cmdk-scrim" data-cmdk-close="1"></div>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Pencarian cepat lintas struktur data">
+      <div class="cmdk-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="text" class="cmdk-input" id="cmdk-input" placeholder="Ketik NIM, nama mahasiswa, kode MK, dosen, atau nama modul…" autocomplete="off" spellcheck="false">
+        <kbd class="kbd-pill">ESC</kbd>
+      </div>
+      <div class="cmdk-results" id="cmdk-results"></div>
+      <div class="cmdk-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigasi</span>
+        <span><kbd>Enter</kbd> Buka / Inspeksi</span>
+        <span>Data dibaca langsung dari BST, HashTable &amp; DynamicArray</span>
+      </div>
     </div>
   </div>
 
   <div class="toasts" id="toasts"></div>
   <div class="modal-root" id="modal-root"></div>
 
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -184,6 +184,9 @@ class HashTable:
         self.buckets = self._make_buckets(self.capacity)
         self.resize_logs = []
 
+    def __len__(self) -> int:
+        return self.size
+
     @staticmethod
     def _is_prime(n: int) -> bool:
         if n < 2:
@@ -241,22 +244,25 @@ class HashTable:
         self.size += 1
 
     def insert(self, key: str, value) -> dict:
+        # 1. Jika kunci sudah ada, cukup perbarui nilainya (tanpa resize)
+        idx = self.hash_function(key)
+        curr = self.buckets[idx]
+        while curr is not None:
+            if curr.key == key:
+                curr.value = value
+                return {"index": idx, "collision": False, "updated": True, "resized": False}
+            curr = curr.next
+
+        # 2. Kunci baru: cek load factor dan lakukan resize bila melewati batas
         resized = False
         old_cap = self.capacity
         if (self.size + 1) / self.capacity > self.max_load_factor:
             self.resize()
             resized = True
+            idx = self.hash_function(key)
 
-        idx = self.hash_function(key)
         head = self.buckets[idx]
         collision_occurred = head is not None
-
-        curr = head
-        while curr is not None:
-            if curr.key == key:
-                curr.value = value
-                return {"index": idx, "collision": False, "updated": True, "resized": resized}
-            curr = curr.next
 
         new_node = HashNode(key, value)
         new_node.next = head

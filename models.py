@@ -1,3 +1,8 @@
+"""
+Kelas entitas domain Kasus 4 (Mahasiswa, MataKuliah, Dosen, KRS) beserta objek
+pendukung transaksi: RiwayatKRS (Linked List), AksiKRS (Stack undo), dan
+TiketAntrean (Queue).
+"""
 from datetime import datetime
 
 

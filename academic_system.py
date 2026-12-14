@@ -1,3 +1,10 @@
+"""
+Pengontrol utama Sistem Manajemen Akademik (Kelompok 4).
+
+Kelas AcademicSystem menyatukan ketujuh struktur data dari paket `structures/`
+dan menjadi satu-satunya lapisan logika yang dipakai oleh CLI (main.py),
+Web GUI (gui_server.py), maupun pengujian otomatis (tests/).
+"""
 import random
 
 from models import (
@@ -326,6 +333,9 @@ class AcademicSystem:
         nim = nim.strip()
         return [k for k in self.krs_array.to_list() if k.nim == nim]
 
+    def tampilkan_semua_krs(self):
+        return self.krs_array.to_list()
+
     # MENU 5: RIWAYAT (Linked List) & UNDO (Stack LIFO)
     def lihat_riwayat_krs(self):
         return self.riwayat_krs.traverse()
@@ -396,6 +406,8 @@ class AcademicSystem:
             return False, "Mata kuliah tidak boleh menjadi prasyarat dirinya sendiri."
         if self.matkul_hash.search(u) is None or self.matkul_hash.search(v) is None:
             return False, "Pastikan kedua Kode MK sudah terdaftar di data mata kuliah."
+        if v in self.prasyarat_graph.get_neighbors(u):
+            return False, f"Relasi prasyarat {u} -> {v} sudah ada."
         if u in self.prasyarat_graph.dfs(v):
             return False, f"Ditolak: {u} sudah bergantung pada {v}, relasi ini membentuk siklus."
                 

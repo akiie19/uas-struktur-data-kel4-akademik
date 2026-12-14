@@ -1,3 +1,9 @@
+"""
+Antarmuka utama Command Line Interface (CLI) — Kelompok 4.
+
+Cara menjalankan:
+    python main.py
+"""
 import benchmark
 from academic_system import AcademicSystem
 
@@ -301,9 +307,10 @@ def menu_krs(sys_akd: AcademicSystem):
         print("2. Batal KRS Mahasiswa")
         print("3. Lihat Daftar KRS per NIM")
         print("4. Tandai MK sebagai LULUS (untuk simulasi prasyarat)")
+        print("5. Lihat Semua Data KRS")
         print("0. Kembali ke Menu Utama")
 
-        pilihan = input("Pilih submenu [0-4]: ").strip()
+        pilihan = input("Pilih submenu [0-5]: ").strip()
 
         if pilihan == "1":
             nim = input_wajib("NIM Mahasiswa : ")
@@ -332,10 +339,15 @@ def menu_krs(sys_akd: AcademicSystem):
             _, msg = sys_akd.tambah_krs(nim, kode, status="LULUS", catat_undo=False)
             print(f"[Hasil] {msg}")
 
+        elif pilihan == "5":
+            daftar = sys_akd.tampilkan_semua_krs()
+            print(f"\nTotal Data KRS: {len(daftar)}")
+            cetak_koleksi(daftar, "Belum ada data KRS.")
+
         elif pilihan == "0":
             break
         else:
-            print("[Error] Pilihan submenu tidak valid! Masukkan angka 0 sampai 4.")
+            print("[Error] Pilihan submenu tidak valid! Masukkan angka 0 sampai 5.")
 
 
 # SUBMENU 5: RIWAYAT (Linked List) & UNDO (Stack LIFO)
@@ -413,9 +425,10 @@ def menu_prasyarat(sys_akd: AcademicSystem):
         print("3. Penelusuran BFS (Breadth-First Search)")
         print("4. Penelusuran DFS (Depth-First Search)")
         print("5. Demo Variasi Graph (Undirected & Weighted)")
+        print("6. Hapus Relasi Prasyarat (u -> v)")
         print("0. Kembali ke Menu Utama")
 
-        pilihan = input("Pilih submenu [0-5]: ").strip()
+        pilihan = input("Pilih submenu [0-6]: ").strip()
 
         if pilihan == "1":
             u = input_wajib("Kode MK Prasyarat (u) : ")
@@ -459,10 +472,16 @@ def menu_prasyarat(sys_akd: AcademicSystem):
                 tujuan = ", ".join(f"{t} (bobot {w})" for t, w in nbs) if nbs else "(tidak ada)"
                 print(f"  {v:<8} -> {tujuan}")
 
+        elif pilihan == "6":
+            u = input_wajib("Kode MK Prasyarat (u) : ")
+            v = input_wajib("Kode MK Lanjutan  (v) : ")
+            _, msg = sys_akd.hapus_prasyarat(u, v)
+            print(f"[Hasil] {msg}")
+
         elif pilihan == "0":
             break
         else:
-            print("[Error] Pilihan submenu tidak valid! Masukkan angka 0 sampai 5.")
+            print("[Error] Pilihan submenu tidak valid! Masukkan angka 0 sampai 6.")
 
 
 # SUBMENU 8: DATA SIMULASI & BENCHMARK
@@ -535,4 +554,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\n\nProgram dihentikan oleh pengguna. Sampai jumpa!")

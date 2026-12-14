@@ -45,29 +45,40 @@ Memuat **100 mahasiswa** (`12550110001`–`12550110100`, urutan penyisipan diaca
 ## Struktur Folder
 ```text
 uas-struktur-data-kel4-akademik/
-├── .gitignore
 ├── README.md               # Deskripsi proyek, anggota, dan panduan instalasi
-├── models.py               # Kelas entitas (Mahasiswa, MataKuliah, Dosen, KRS, dll.)
+├── requirements.txt        # Tanpa dependensi wajib (matplotlib opsional)
+├── .gitignore
+│
+├── main.py                 # ▶ Antarmuka Command Line Interface (Menu 1–8 & 0)
+├── gui_server.py           # ▶ Server HTTP lokal untuk antarmuka Web GUI
+├── benchmark.py            # ▶ Pengujian waktu eksekusi 100–10.000 data
+│
 ├── academic_system.py      # Kelas pengontrol utama & seeding data simulasi
-├── main.py                 # Antarmuka Command Line Interface (Menu 1–8 & 0)
-├── gui_server.py           # Server HTTP lokal untuk antarmuka Web GUI
-├── benchmark.py            # Skrip pengujian waktu eksekusi 100–10.000 data
-├── benchmark_chart.png     # Grafik hasil pengukuran benchmark
-├── gui/                    # Antarmuka Web GUI (HTML, CSS, JS, dan aset)
+├── models.py               # Kelas entitas (Mahasiswa, MataKuliah, Dosen, KRS, dll.)
+├── structures/             # 7 struktur data buatan sendiri (from scratch)
+│   ├── __init__.py
+│   ├── linear.py           # DynamicArray, LinkedList, Stack, Queue
+│   ├── tree_hash.py        # BinarySearchTree, HashTable
+│   └── graph.py            # PrerequisiteGraph (Directed, BFS, DFS, Variasi)
+│
+├── gui/                    # Frontend Web GUI (HTML, CSS, JS, dan aset)
 │   ├── index.html
 │   ├── style.css
 │   ├── app.js
 │   └── assets/
-└── structures/
-    ├── __init__.py
-    ├── linear.py           # DynamicArray, LinkedList, Stack, Queue
-    ├── tree_hash.py        # BinarySearchTree, HashTable
-    └── graph.py            # PrerequisiteGraph (Directed, BFS, DFS, Variasi)
+├── tests/                  # Pengujian otomatis (unittest bawaan Python)
+│   ├── test_structures.py      # Unit test 7 struktur data
+│   └── test_academic_system.py # Uji integrasi alur KRS, undo, antrean, graph
+└── docs/
+    ├── benchmark_chart.png # Grafik hasil pengukuran benchmark
+    └── panduan-demo.md     # Skenario demo presentasi langkah demi langkah
 ```
 
+**Alur ketergantungan:** `main.py` / `gui_server.py` → `academic_system.py` → `models.py` + `structures/`
+
 ## Kebutuhan Sistem
-- **Python 3.10** atau versi lebih baru (diuji pada Python 3.13.7).
-- **Tanpa *library* eksternal** baik untuk menjalankan aplikasi utama **CLI** maupun **Web GUI** (opsional: `matplotlib` hanya diperlukan apabila ingin menggambar ulang berkas grafik `benchmark_chart.png` melalui `benchmark.py`).
+- **Python 3.10** atau versi lebih baru (diuji pada Python 3.12 dan 3.13).
+- **Tanpa *library* eksternal** baik untuk menjalankan aplikasi utama **CLI** maupun **Web GUI** (opsional: `matplotlib` hanya diperlukan apabila ingin menggambar ulang berkas grafik `docs/benchmark_chart.png` melalui `benchmark.py`, pasang dengan `pip install -r requirements.txt`).
 
 ## Cara Menjalankan Program
 1. **Clone repository dan masuk ke direktori proyek**:
@@ -79,7 +90,7 @@ uas-struktur-data-kel4-akademik/
    ```bash
    python main.py
    ```
-   > **Tip Demonstrasi**: Pilih **Menu `8`** lalu **Submenu `1`** untuk memuat dataset simulasi awal (100 mahasiswa, 18 mata kuliah, 5 dosen, 11 relasi prasyarat, dan 3 KRS awal).
+   > **Tip Demonstrasi**: Pilih **Menu `8`** lalu **Submenu `1`** untuk memuat dataset simulasi awal (100 mahasiswa, 18 mata kuliah, 5 dosen, 11 relasi prasyarat, dan 3 KRS awal). Skenario demo lengkap ada di [`docs/panduan-demo.md`](docs/panduan-demo.md).
 3. **(Alternatif) Jalankan aplikasi dalam mode Web GUI**:
    ```bash
    python gui_server.py
@@ -89,19 +100,23 @@ uas-struktur-data-kel4-akademik/
    ```bash
    python benchmark.py
    ```
+5. **(Opsional) Jalankan pengujian otomatis** (25 *test case*, tanpa instalasi tambahan):
+   ```bash
+   python -m unittest discover -s tests -v
+   ```
 
 ## Daftar Menu Utama CLI (`main.py`)
 1. **Data Mahasiswa** (`Array Dinamis` & `BST` — CRUD, pencarian NIM, Preorder/Inorder/Postorder, visualisasi bentuk *tree*)
 2. **Data Mata Kuliah** (`Array Dinamis` & `Hash Table` — CRUD, pencarian Kode MK, info *load factor*, *resizing*, & laporan *collision*)
 3. **Data Dosen** (`Array Dinamis` — CRUD & pencarian linear)
-4. **Pengelolaan KRS** (Integrasi 6 Struktur Data: validasi `BST`, `Hash Table`, `Array Dinamis`, `Directed Graph`, pencatatan `Linked List`, & *snapshot* `Stack`)
+4. **Pengelolaan KRS** (Integrasi 6 Struktur Data: validasi `BST`, `Hash Table`, `Array Dinamis`, `Directed Graph`, pencatatan `Linked List`, & *snapshot* `Stack`; termasuk lihat KRS per NIM dan seluruh KRS)
 5. **Riwayat Perubahan KRS & Undo** (`Linked List` kronologis & `Stack LIFO`)
 6. **Antrean Layanan Registrasi** (`Queue FIFO` — *enqueue*, *dequeue*, lihat daftar antrean)
-7. **Prasyarat Mata Kuliah** (`Directed Graph` — *adjacency list*, penelusuran `BFS` & `DFS`, serta demo variasi *Undirected* & *Weighted Graph*)
+7. **Prasyarat Mata Kuliah** (`Directed Graph` — tambah/hapus relasi dengan deteksi siklus & duplikat, *adjacency list*, penelusuran `BFS` & `DFS`, serta demo variasi *Undirected* & *Weighted Graph*)
 8. **Data Simulasi & Benchmark Kinerja** (Muat dataset simulasi 100 mahasiswa & jalankan pengukuran waktu eksekusi 100 / 1.000 / 10.000 data)
 0. **Keluar**
 
 ## Hasil Pengujian Kinerja (*Benchmark*)
 Grafik perbandingan waktu eksekusi *insert* total dan *search* 100 kunci acak pada skala `100`, `1.000`, dan `10.000` data simulasi:
 
-![Grafik Perbandingan Waktu Eksekusi Benchmark](benchmark_chart.png)
+![Grafik Perbandingan Waktu Eksekusi Benchmark](docs/benchmark_chart.png)

@@ -1,0 +1,5 @@
+# Aplikasi utama (CLI & Web GUI) TIDAK membutuhkan library eksternal.
+# Cukup Python 3.10+ (pustaka standar).
+#
+# Opsional: hanya untuk menggambar ulang docs/benchmark_chart.png lewat benchmark.py
+matplotlib>=3.7

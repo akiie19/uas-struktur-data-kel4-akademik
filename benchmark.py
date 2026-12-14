@@ -3,6 +3,7 @@ Pengujian waktu eksekusi operasi insert, search, dan delete pada skala
 100, 1.000, dan 10.000 record simulasi.
 """
 import gc
+import os
 import platform
 import random
 import sys
@@ -133,7 +134,10 @@ def print_table(scales, insert_results, search_results, delete_results):
     print("-" * len(header))
 
 
-def save_chart(scales, insert_results, search_results, filename="benchmark_chart.png"):
+CHART_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "benchmark_chart.png")
+
+
+def save_chart(scales, insert_results, search_results, filename=CHART_PATH):
     try:
         import matplotlib.pyplot as plt
     except ImportError:
@@ -160,6 +164,7 @@ def save_chart(scales, insert_results, search_results, filename="benchmark_chart
     axes[1].legend()
 
     plt.tight_layout()
+    os.makedirs(os.path.dirname(filename) or ".", exist_ok=True)
     plt.savefig(filename, dpi=200)
     print(f"\n[OK] Grafik perbandingan disimpan ke: {filename}")
 
